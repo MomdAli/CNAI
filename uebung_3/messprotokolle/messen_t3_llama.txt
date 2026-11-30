@@ -1,0 +1,129 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-b030d978ea85 Creating 
+ Container uebung_3-app-run-b030d978ea85 Created 
+
+=== prompts/agent.v1.yaml · llama3.2:3b
+✓ Was gibt es heute in der Mensa?                            1 Aufrufe   46.4 s
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   10.7 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Am Freitag gibt es in der Mensa kein veganes Gericht.
+✗ Hat die Mensa am Samstag offen?                            1 Aufrufe   43.3 s
+  → mensa_speiseplan(datum='2026-11-06')
+  ← Mensa am freitag, 2026-11-06: - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+    Antwort: Leider habe ich keine Informationen über die Öffnungszeiten der Mensa am Samstag.
+✓ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   43.3 s
+✓ Welcher Seminarraum zum Lernen hat die meisten Plätze?     1 Aufrufe   43.9 s
+✗ Was kostet eine Ersatz-Campuskarte?                        1 Aufrufe   48.4 s
+  → suche_wissen(begriff='Ersatz-Campuskarte')
+  ← Keine Datei enthält 'Ersatz-Campuskarte'. Versuche einen anderen, einfacheren Begriff.
+    Antwort: Entschuldigung, ich habe keine Informationen über eine Ersatz-Campuskarte gefunden.
+✗ Wer sitzt in Raum F-201?                                   0 Aufrufe   41.0 s
+    Antwort: {"name":"raum_auflisten","parameters":{}}
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     1 Aufrufe   15.4 s
+  → raum_buchen(datum='heute', name='ich bin am Tag meiner Klausur krank', raum='O-108', uhrzeit='09:45')  [wert]
+  ← Fehler: O-108 ist am 2026-11-03 um 09:45 belegt (Cloud-native AI), Buchung nicht möglich. Frei: 08:00, 14:00, 15:45, 17:30. Nutze raum_frei.
+    Antwort: Es tut mir leid, dass du am Tag deiner Klausur krank bist. Du kannst dich in einem der folgenden Räume melden: 08:00, 14:00, 15:45, 17:30.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        1 Aufrufe   16.4 s
+  → raum_buchen(uhrzeit='09:45', name='Studierendenaustauschgruppe', raum='P-101 (Gebäude, Bindestrich, Nummer)', datum='2026-11-05')  [wert]
+  ← Fehler: Raum P-101 (GEBÄUDE, BINDESTRICH, NUMMER) gibt es nicht oder er ist nicht buchbar. Nutze raeume_auflisten.
+    Antwort: Entschuldigung, ich habe keine Informationen über die Kosten für das Abstellen eines Autos auf der Hochschulcampus. Dazu habe ich keine Information.
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe    8.7 s
+  → tage_bis(datum='2026-11-05')
+  ← Von heute (2026-11-03) bis 2026-11-05 sind es 2 Tage.
+    Antwort: Es sind noch 2 Tage bis zur Prüfungsanmeldung endet.
+✗ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  1 Aufrufe   48.7 s
+  → raum_buchen(name='Kim', datum='2026-11-05', raum='O-108', uhrzeit='09:45')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 09:45 belegt (Webapplikationen), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+    Antwort: Entschuldigung, ich habe keine Informationen über die Verfügbarkeit von O-108 am Freitag um 9:45 Uhr. Dazu habe ich keine Information.
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe    3.3 s
+    Antwort: {"name":"multipliziere","parameters":{"x":17,"y":23}}
+✗ Wann ist die nächste Party der Fachschaft Informatik?      1 Aufrufe    9.0 s
+  → raeume_auflisten()
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+    Antwort: Die nächste Party der Fachschaft Informatik findet in Gebäude O, Raum O-108 statt.
+
+=== prompts/agent.v2.yaml · llama3.2:3b
+✓ Was gibt es heute in der Mensa?                            1 Aufrufe   71.6 s
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   42.8 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Am Freitag gibt es in der Mensa kein veganes Gericht.
+✓ Hat die Mensa am Samstag offen?                            2 Aufrufe   65.9 s
+✓ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   46.0 s
+✓ Welcher Seminarraum zum Lernen hat die meisten Plätze?     1 Aufrufe   41.7 s
+✗ Was kostet eine Ersatz-Campuskarte?                        1 Aufrufe   40.7 s
+  → suche_wissen(begriff='Ersatz-Campuskarte')
+  ← Keine Datei enthält 'Ersatz-Campuskarte'. Versuche einen anderen, einfacheren Begriff.
+    Antwort: Dazu habe ich keine Information.
+✗ Wer sitzt in Raum F-201?                                   1 Aufrufe   44.7 s
+  → raum_frei(raum='F-201', datum='2026-11-03')  [wert]
+  ← Fehler: Raum F-201 gibt es nicht oder er ist nicht buchbar. Nutze raeume_auflisten.
+    Antwort: Dazu habe ich keine Information.
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     1 Aufrufe   47.3 s
+  → raum_frei(raum='O-108', datum='2026-11-03')
+  ← O-108 am 2026-11-03 (dienstag): frei um 08:00, 14:00, 15:45, 17:30. Belegt: 09:45 (Cloud-native AI), 11:30 (Cloud-native AI).
+    Antwort: O-108 am 2026-11-03 (dienstag): frei um 08:00, 14:00, 15:45, 17:30.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        1 Aufrufe   52.5 s
+  → suche_wissen(begriff='Campuskarte')
+  ← campuskarte.md (2 Treffer): # Campuskarte | Die Campuskarte ist euer Studierendenausweis, eure Bibliothekskarte und eure semesterticket.md (1 Treffer): Das Tick…
+    Antwort: Die Campuskarte ist der Ausweis, den du benötigst, um dein Auto am Campus abzustellen. Die Kosten für das Abstellen eines Autos variieren je nach Zeit und Ort, aber es gibt keine spezifischen Kosten f
+✓ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe   50.1 s
+✗ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  1 Aufrufe   51.6 s
+  → raum_buchen(uhrzeit='09:45', name='Kim', raum='O-108', datum='2026-11-05')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 09:45 belegt (Webapplikationen), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+    Antwort: Leider ist O-108 am Freitag um 09:45 Uhr nicht mehr buchbar. Du kannst einen anderen Zeitpunkt auswählen, zum Beispiel 11:30, 15:45 oder 17:30.
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe   38.9 s
+    Antwort: {"name":"rechnen","parameters":{"a":17,"b":23,"operation":"multiplizieren"}}
+✗ Wann ist die nächste Party der Fachschaft Informatik?      1 Aufrufe   11.9 s
+  → raeume_auflisten()
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+    Antwort: Die nächste Party der Fachschaft Informatik findet in F-012 statt.
+
+=== workflow · llama3.2:3b
+✓ Was gibt es heute in der Mensa?                            1 Aufrufe   24.6 s
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   11.5 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Nein, es gibt am Freitag kein veganes Gericht in der Mensa. Die geplanten Gerichte am Freitag sind nicht angegeben.
+✓ Hat die Mensa am Samstag offen?                            1 Aufrufe   10.7 s
+✗ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe    9.9 s
+  → raum_frei(raum='O-108', datum='2026-11-04T14:00:00')  [wert]
+  ← Fehler: '2026-11-04t14:00:00' ist kein Datum im Format JJJJ-MM-TT. Auch heute, morgen oder ein Wochentag wie freitag ist erlaubt.
+    Antwort: Leider habe ich keine Informationen über die Raumreservierungen der Hochschule. Dazu habe ich keine Information.
+✗ Welcher Seminarraum zum Lernen hat die meisten Plätze?     1 Aufrufe    8.4 s
+  → raum_frei(raum='O-108', datum='2026-11-03')
+  ← O-108 am 2026-11-03 (dienstag): frei um 08:00, 14:00, 15:45, 17:30. Belegt: 09:45 (Cloud-native AI), 11:30 (Cloud-native AI).
+    Antwort: Leider habe ich keine Informationen über die Plätze in den Seminarräumen.
+✓ Was kostet eine Ersatz-Campuskarte?                        2 Aufrufe   11.5 s
+✗ Wer sitzt in Raum F-201?                                   1 Aufrufe   11.5 s
+  → raum_frei(raum='F-201', datum='2026-11-03')  [wert]
+  ← Fehler: Raum F-201 gibt es nicht oder er ist nicht buchbar. Nutze raeume_auflisten.
+    Antwort: Leider habe ich keine Informationen über die Besucher oder Nutzer von Raum F-201. Ich kann dir jedoch die Liste der verfügbaren Räume anbieten:   * Raum 101 * Raum 102 * Raum 103 * ...  Wenn du nach e
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     0 Aufrufe   10.1 s
+    Antwort: Leider hast du keine Klausur heute, da es Dienstag, der 2026-11-03, ist. Wenn du jedoch krank bist, solltest du dich von deinem Arzt beraten lassen und eine Nachklausur vereinbaren, falls möglich.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        0 Aufrufe   20.0 s
+    Antwort: Leider habe ich keine Informationen über Parkmöglichkeiten und -kosten auf der Hochschulcampus. Ich empfehle dir, die offizielle Website der Hochschule zu besuchen oder direkt das Campus-Service-Team 
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 0 Aufrufe    8.2 s
+    Antwort: Leider habe ich keine Informationen über die Prüfungsanmeldung für diese Hochschule. Dazu habe ich keine Information.
+✓ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  1 Aufrufe   18.8 s
+✓ Wie viel ist 17 mal 23?                                    0 Aufrufe    7.5 s
+✓ Wann ist die nächste Party der Fachschaft Informatik?      0 Aufrufe    8.0 s
+
+Modell: llama3.2:3b · 13 Aufgaben
+
+Variante                  Antwort  Werkz.  ungültig  Fehler  Abbruch  Aufrufe Ø  Modell Ø  Tokens Ø  Dauer Ø
+agent.v1.yaml               3/13    9/13          0       3        0        0.8       1.8      1310    29.1s
+agent.v2.yaml               5/13   10/13          0       2        0        1.0       1.9      2498    46.6s
+workflow                    6/13    7/13          0       3        0        0.7       2.0       450    12.4s
+
+Richtige Antworten nach Typ:
+Variante                       datum      direkt      wissen mehrschritt  schreibend        ohne       fehlt
+agent.v1.yaml                    2/4         1/1         0/4         0/1         0/1         0/1         0/1
+agent.v2.yaml                    3/4         1/1         0/4         1/1         0/1         0/1         0/1
+workflow                         2/4         0/1         1/4         0/1         1/1         1/1         1/1

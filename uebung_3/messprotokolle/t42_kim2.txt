@@ -1,0 +1,51 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-c335bcd88d8d Creating 
+ Container uebung_3-app-run-c335bcd88d8d Created 
+  → raum_frei(raum='O-108', datum='2026-11-05')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+
+O-108 ist am Freitag um 11:30 frei.
+
+  Sitzung kim2 · fertig · 5 Nachrichten · 2 Modellaufrufe · 1723 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-676b264bc3fd Creating 
+ Container uebung_3-app-run-676b264bc3fd Created 
+
+  ⏸ Wartet auf Bestätigung: raum_buchen({"raum":"O-108","datum":"2026-11-05","uhrzeit":"11:30","name":"Kim"})
+    Weiter mit:  orchestrator.py --sitzung kim2 --bestaetigen   (oder --ablehnen)
+
+  Sitzung kim2 · wartet_auf_bestaetigung · 7 Nachrichten · 3 Modellaufrufe · 3231 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-36115d560e06 Creating 
+ Container uebung_3-app-run-36115d560e06 Created 
+  → raum_buchen(raum='O-108', datum='2026-11-05', uhrzeit='11:30', name='Kim')
+  ← Gebucht: O-108 am 2026-11-05 (donnerstag) um 11:30 für Kim.
+
+O-108 ist am Freitag um 11:30 für die Lerngruppe Kim gebucht.
+
+  Sitzung kim2 · fertig · 9 Nachrichten · 4 Modellaufrufe · 3747 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-821e90a99879 Creating 
+ Container uebung_3-app-run-821e90a99879 Created 
+Sitzung kim2 wartet auf keine Bestätigung (Status: fertig).
+

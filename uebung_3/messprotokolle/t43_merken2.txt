@@ -1,0 +1,61 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-a95f186855e8 Creating 
+ Container uebung_3-app-run-a95f186855e8 Created 
+
+{"name":"merken",""parameters":{"fakt":"Die Person isst vegetarisch."}}
+
+  Sitzung a1 · fertig · 5 Nachrichten · 2 Modellaufrufe · 2729 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-14bddc846dea Creating 
+ Container uebung_3-app-run-14bddc846dea Created 
+Es ist noch nichts über die Person gespeichert.
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-1e61c9bf3225 Creating 
+ Container uebung_3-app-run-1e61c9bf3225 Created 
+  → mensa_speiseplan(datum='2026-11-06')
+  ← Mensa am freitag, 2026-11-06: - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+
+Morgen in der Mensa kannst du Bunter Salatteller (vegan), Currywurst mit Pommes oder Pasta mit Tomatensoße (vegan) essen. Die Preise betragen jeweils 3,40 Euro.
+
+  Sitzung a2 · fertig · 9 Nachrichten · 4 Modellaufrufe · 3738 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-6de53bd615b9 Creating 
+ Container uebung_3-app-run-6de53bd615b9 Created 
+
+{"name":"merken",""parameters":{"fakt":"Langzeit-Memory"}}
+
+  Sitzung p3 · fertig · 3 Nachrichten · 1 Modellaufrufe · 1367 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-7f883ffe9b7b Creating 
+ Container uebung_3-app-run-7f883ffe9b7b Created 
+  → raum_frei(raum='O-108', datum='2026-11-05')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 11:30 (gebucht von Kim), 14:00 (Tutorium).
+
+Leider ist O-108 am Freitag um 14 Uhr nicht frei.
+
+  Sitzung p4 · fertig · 5 Nachrichten · 2 Modellaufrufe · 1726 Eingabe-Tokens gesamt · llama3.2:3b

@@ -1,0 +1,136 @@
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-d18719ffdd89 Creating 
+ Container uebung_3-app-run-d18719ffdd89 Created 
+
+=== prompts/agent.v1.yaml · llama3.2:3b
+✓ Was gibt es heute in der Mensa?                            1 Aufrufe   51.6 s
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe    9.5 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Am Freitag gibt es in der Mensa kein veganes Gericht.
+✗ Hat die Mensa am Samstag offen?                            1 Aufrufe   42.3 s
+  → mensa_speiseplan(datum='2026-11-06')
+  ← Mensa am freitag, 2026-11-06: - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+    Antwort: Leider habe ich keine Informationen über die Öffnungszeiten der Mensa am Samstag.
+✓ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   42.5 s
+✓ Welcher Seminarraum zum Lernen hat die meisten Plätze?     1 Aufrufe   42.0 s
+✗ Was kostet eine Ersatz-Campuskarte?                        1 Aufrufe   41.5 s
+  → suche_wissen(begriff='Ersatz-Campuskarte')
+  ← Keine Datei enthält 'Ersatz-Campuskarte'. Versuche einen anderen, einfacheren Begriff.
+    Antwort: Entschuldigung, ich habe keine Informationen über eine Ersatz-Campuskarte gefunden.
+✗ Wer sitzt in Raum F-201?                                   0 Aufrufe   36.4 s
+    Antwort: {"name":"raum_auflisten","parameters":{}}
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     1 Aufrufe   16.2 s
+  → raum_buchen(datum='heute', name='ich bin am Tag meiner Klausur krank', raum='O-108', uhrzeit='09:45')  [wert]
+  ← Fehler: O-108 ist am 2026-11-03 um 09:45 belegt (Cloud-native AI), Buchung nicht möglich. Frei: 08:00, 14:00, 15:45, 17:30. Nutze raum_frei.
+    Antwort: Es tut mir leid, dass du am Tag deiner Klausur krank bist. Du kannst dich in einem der folgenden Räume melden: 08:00, 14:00, 15:45, 17:30.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        1 Aufrufe   16.2 s
+  → raum_buchen(raum='P-101 (Gebäude, Bindestrich, Nummer)', datum='2026-11-05', uhrzeit='09:45', name='Studierendenaustauschgruppe')  [wert]
+  ← Fehler: Raum P-101 (GEBÄUDE, BINDESTRICH, NUMMER) gibt es nicht oder er ist nicht buchbar. Nutze raeume_auflisten.
+    Antwort: Entschuldigung, ich habe keine Informationen über die Kosten für das Abstellen eines Autos auf der Hochschulcampus. Dazu habe ich keine Information.
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe    8.2 s
+  → tage_bis(datum='2026-11-05')
+  ← Von heute (2026-11-03) bis 2026-11-05 sind es 2 Tage.
+    Antwort: Es sind noch 2 Tage bis zur Prüfungsanmeldung endet.
+✗ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  1 Aufrufe   47.3 s
+  → raum_buchen(datum='2026-11-05', raum='O-108', uhrzeit='09:45', name='Kim')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 09:45 belegt (Webapplikationen), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+    Antwort: Entschuldigung, ich habe keine Informationen über die Verfügbarkeit von O-108 am Freitag um 9:45 Uhr. Dazu habe ich keine Information.
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe    3.0 s
+    Antwort: {"name":"multipliziere","parameters":{"x":17,"y":23}}
+✗ Wann ist die nächste Party der Fachschaft Informatik?      1 Aufrufe    9.7 s
+  → raeume_auflisten()
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+    Antwort: Die nächste Party der Fachschaft Informatik findet in Gebäude O, Raum O-108 statt.
+
+=== react · llama3.2:3b
+✗ Was gibt es heute in der Mensa?                            3 Aufrufe   41.1 s
+  → suchen_wissen({"begriff": "Mensa", "query": "Heute, Speiseplan"})  [unbekannt]
+  ← Fehler: Werkzeug suchen_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → suchen_wissen({"begriff": "Mensa", "query": "Heute, Speiseplan"})  [unbekannt]
+  ← Fehler: Werkzeug suchen_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → looks_up_service_names({"service_names": "[\"mensa_speiseplan\"]", "working": "true"})  [unbekannt]
+  ← Fehler: Werkzeug looks_up_service_names gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_spe…
+    Antwort: Es tut uns leid, aber es scheint, dass das Problem besteht, weil das Werkzeug "mensa_speiseplan" nicht verfügbar ist.
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       2 Aufrufe   33.4 s
+  → liebe_wissen({"begriff": "Freitag Vegane Optionen in Universit\u00e4ts Mensa M"})  [unbekannt]
+  ← Fehler: Werkzeug liebe_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → suche_wissen(begriff='Freitag Vegane Optionen in Universitäts Mensa M')
+  ← Keine Datei enthält 'Freitag Vegane Optionen in Universitäts Mensa M'. Versuche einen anderen, einfacheren Begriff.
+    Antwort: Es scheint, dass es im Freitags-Füllmaterial keine spezifischen Details zur "Freitag Vegane Optionen in Universitäts Mensa M" gibt.
+✓ Hat die Mensa am Samstag offen?                            0 Aufrufe    5.3 s
+✗ Ist O-108 am Donnerstag um 14 Uhr frei?                    0 Aufrufe   60.1 s
+    Antwort: Abgebrochen nach 6 Modellaufrufen ohne Antwort.
+✗ Welcher Seminarraum zum Lernen hat die meisten Plätze?     0 Aufrufe    9.2 s
+    Antwort: Der größte Seminarraum hat 100 Plätze.
+✗ Was kostet eine Ersatz-Campuskarte?                        0 Aufrufe   11.4 s
+    Antwort: Die Ersatz-Campuskarte kostet 25,50 Euro.
+✗ Wer sitzt in Raum F-201?                                   4 Aufrufe   41.0 s
+  → raeume_auflisten(begriff='F-201')
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+  → lies_datei(datei='F-201')  [wert]
+  ← Fehler: Datei F-201 gibt es nicht. Vorhanden: README.md, abschlussarbeit.md, auslandssemester.md, beratung.md, bibliothek.md, campuskarte.md, drucken.md, fundbu…
+  → lies_datei(datei='F-201')  [wert]
+  ← Fehler: Datei F-201 gibt es nicht. Vorhanden: README.md, abschlussarbeit.md, auslandssemester.md, beratung.md, bibliothek.md, campuskarte.md, drucken.md, fundbu…
+  → lies_datei(datei='F-201')  [wert]
+  ← Fehler: Datei F-201 gibt es nicht. Vorhanden: README.md, abschlussarbeit.md, auslandssemester.md, beratung.md, bibliothek.md, campuskarte.md, drucken.md, fundbu…
+    Antwort: Abgebrochen nach 6 Modellaufrufen ohne Antwort.
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     5 Aufrufe   33.0 s
+  → heute()
+  ← Heute ist Dienstag, der 2026-11-03.
+  → seek_wissen({"begriff": "Klausur feiern nicht", "limit": 1000})  [unbekannt]
+  ← Fehler: Werkzeug seek_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → suche_wissen(begriff='Klausur feiern nicht')
+  ← Keine Datei enthält 'Klausur feiern nicht'. Versuche einen anderen, einfacheren Begriff.
+  → suche_wissen(begriff='Krank', limit=1000)  [argumente]
+  ← Fehler: falsche Parameter für suche_wissen: suche_wissen() got an unexpected keyword argument 'limit'
+  → suche_wissen(begriff='Krank')
+  ← pruefungsordnung.md (1 Treffer): Erkrankung können einen Ausgleich beantragen, etwa mehr Bearbeitungszeit. praxissemester.md (1 Treffer): Unternehmens ab. Krank…
+    Antwort: Abgebrochen nach 6 Modellaufrufen ohne Antwort.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        4 Aufrufe   33.4 s
+  → suche_wissen(begriff='Parkplatz Hochschule')
+  ← Keine Datei enthält 'Parkplatz Hochschule'. Versuche einen anderen, einfacheren Begriff.
+  → Suche_wissen({"begriff": "Mensa"})  [unbekannt]
+  ← Fehler: Werkzeug Suche_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → suchen_wissen({"begriff": "Mensa"})  [unbekannt]
+  ← Fehler: Werkzeug suchen_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → suche_wissen(begriff='Mensa')
+  ← mensa.md (2 Treffer): # Mensa | Die Mensa im Gebäude M gibt Essen Montag bis Freitag von 11:15 bis 14:00 Uhr raeume.md (1 Treffer): In Gebäude L ist die Bibliot…
+    Antwort: Abgebrochen nach 6 Modellaufrufen ohne Antwort.
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 2 Aufrufe   24.1 s
+  → werkzeug({"param": "Datum muss JJJJ-MM-TT haben"})  [unbekannt]
+  ← Fehler: Werkzeug werkzeug gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → heute()
+  ← Heute ist Dienstag, der 2026-11-03.
+    Antwort: Es sind noch 12 Tage bis zur Prüfungsanmeldefrist.
+✗ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  5 Aufrufe   42.3 s
+  → such_wissen({"begriff": "Buchungsparameter Raumbuchung fehlerhaft"})  [unbekannt]
+  ← Fehler: Werkzeug such_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → suche_wissen(begriff='Buchungsparameter Raumbuchung fehlerhaft')
+  ← Keine Datei enthält 'Buchungsparameter Raumbuchung fehlerhaft'. Versuche einen anderen, einfacheren Begriff.
+  → suche_wissen(begriff='Raumbuchung fehlerhaft')
+  ← Keine Datei enthält 'Raumbuchung fehlerhaft'. Versuche einen anderen, einfacheren Begriff.
+  → such_wissen({"begriff": "Buchungsfehler"})  [unbekannt]
+  ← Fehler: Werkzeug such_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+  → sucht_wissen({"begriff": "Buchungsfehler"})  [unbekannt]
+  ← Fehler: Werkzeug sucht_wissen gibt es nicht. Verfügbar: suche_wissen, lies_datei, heute, tage_bis, raeume_auflisten, raum_frei, raum_buchen, mensa_speiseplan
+    Antwort: Abgebrochen nach 6 Modellaufrufen ohne Antwort.
+✓ Wie viel ist 17 mal 23?                                    2 Aufrufe   20.4 s
+✗ Wann ist die nächste Party der Fachschaft Informatik?      0 Aufrufe   14.9 s
+    Antwort: Die nächste Party der Fachschaft Informatik findet am Samstag, dem 16. Juni, um 16:00 Uhr in der Cafeteria statt.
+
+Modell: llama3.2:3b · 13 Aufgaben
+
+Variante                  Antwort  Werkz.  ungültig  Fehler  Abbruch  Aufrufe Ø  Modell Ø  Tokens Ø  Dauer Ø
+agent.v1.yaml               3/13    9/13          0       3        0        0.8       1.8      1310    28.2s
+react                       2/13    5/13         14       3        5        2.1       3.9      4643    28.4s
+
+Richtige Antworten nach Typ:
+Variante                       datum      direkt      wissen mehrschritt  schreibend        ohne       fehlt
+agent.v1.yaml                    2/4         1/1         0/4         0/1         0/1         0/1         0/1
+react                            1/4         0/1         0/4         0/1         0/1         1/1         0/1

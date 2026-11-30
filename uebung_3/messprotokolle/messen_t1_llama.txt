@@ -1,0 +1,60 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-b596f75cb63f Creating 
+ Container uebung_3-app-run-b596f75cb63f Created 
+
+=== prompts/agent.v1.yaml · llama3.2:3b
+✗ Was gibt es heute in der Mensa?                            1 Aufrufe   26.0 s
+  → mensa_speiseplan(datum='heute')  [wert]
+  ← Fehler: 'heute' ist kein Datum im Format JJJJ-MM-TT.
+    Antwort: Entschuldigung! Ich habe keine Informationen über das spezifische Datum "heute". Dazu habe ich keine Information.
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   29.2 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Am Freitag gibt es in der Mensa kein veganes Gericht.
+✗ Hat die Mensa am Samstag offen?                            1 Aufrufe   28.5 s
+  → raum_frei(raum='Mensaregion', datum='2026-11-05')  [wert]
+  ← Fehler: Raum MENSAREGION gibt es nicht oder er ist nicht buchbar. Nutze raeume_auflisten.
+    Antwort: Entschuldigung, ich habe keine Informationen über die Öffnungszeiten der Mensa am Samstag. Dazu habe ich keine Information.
+✓ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   30.3 s
+✓ Welcher Seminarraum zum Lernen hat die meisten Plätze?     1 Aufrufe   28.7 s
+✗ Was kostet eine Ersatz-Campuskarte?                        1 Aufrufe   27.2 s
+  → suche_wissen(begriff='Ersatz-Campuskarte')
+  ← Keine Datei enthält 'Ersatz-Campuskarte'. Versuche einen anderen, einfacheren Begriff.
+    Antwort: Entschuldigung, ich habe keine Informationen über eine Ersatz-Campuskarte gefunden.
+✗ Wer sitzt in Raum F-201?                                   1 Aufrufe   29.7 s
+  → raeume_auflisten()
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+    Antwort: In Raum F-201 sind 40 Plätze verfügbar.
+✓ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     1 Aufrufe   34.9 s
+✗ Wo kann ich mein Auto abstellen und was kostet das?        1 Aufrufe   10.4 s
+  → raum_frei(raum='P-123', datum='2026-11-05')  [wert]
+  ← Fehler: Raum P-123 gibt es nicht oder er ist nicht buchbar. Nutze raeume_auflisten.
+    Antwort: Entschuldigung, ich habe keine Informationen über den Preis für das Abstellen eines Autos. Dazu habe ich keine Information.
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe   28.8 s
+  → heute()
+  ← Heute ist Dienstag, der 2026-11-03.
+    Antwort: Die Prüfungsanmeldung endet in 2 Tagen.
+✗ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  1 Aufrufe   33.3 s
+  → raum_frei(datum='2026-11-05', raum='O-108')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+    Antwort: Es tut mir leid, aber O-108 am Freitag um 9:45 Uhr ist nicht verfügbar.
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe    3.0 s
+    Antwort: {"name":"multipliziere","parameters":{"x":17,"y":23}}
+✗ Wann ist die nächste Party der Fachschaft Informatik?      1 Aufrufe    9.6 s
+  → raeume_auflisten()
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+    Antwort: Die nächste Party der Fachschaft Informatik findet in Gebäude O, Raum O-108 statt.
+
+Modell: llama3.2:3b · 13 Aufgaben
+
+Variante                  Antwort  Werkz.  ungültig  Fehler  Abbruch  Aufrufe Ø  Modell Ø  Tokens Ø  Dauer Ø
+agent.v1.yaml               3/13    9/13          0       3        0        0.9       1.9       960    24.6s
+
+Richtige Antworten nach Typ:
+Variante                       datum      direkt      wissen mehrschritt  schreibend        ohne       fehlt
+agent.v1.yaml                    1/4         1/1         1/4         0/1         0/1         0/1         0/1

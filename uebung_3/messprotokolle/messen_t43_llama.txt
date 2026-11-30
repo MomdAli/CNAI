@@ -1,0 +1,108 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-ae5cc25e7e0e Creating 
+ Container uebung_3-app-run-ae5cc25e7e0e Created 
+
+=== Orchestrator mit Memory · Fenster 20 · llama3.2:3b
+raum_von_vorhin (kurzzeit)
+  ✗ [1] Ist O-108 am Freitag um 14 Uhr frei?                    2 Modellaufrufe
+  → raum_frei(raum='O-108', datum='2026-11-05')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+      Antwort: O-108 ist am Freitag um 14 Uhr belegt.
+  ✗ [1] Super, dann buch mir den Raum von vorhin für 14 Uhr, fü 2 Modellaufrufe
+  → raum_buchen(datum='2026-11-05', uhrzeit='14:00', name='Kim', raum='O-108')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 14:00 belegt (Tutorium), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+      Antwort: O-108 ist am Freitag um 14 Uhr belegt. Nutze einen der anderen freien Zeiten: 11:30, 15:45 oder 17:30.
+mensa_folgefrage (kurzzeit)
+  ✗ [1] Was gibt es am Donnerstag in der Mensa?                 2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-04')
+  ← Mensa am mittwoch, 2026-11-04: - Falafel mit Hummus (vegan), 3,40 Euro - Hähnchen mit Reis, 3,40 Euro - Käsespätzle, 3,40 Euro
+      Antwort: Am Donnerstag gibt es in der Mensa Falafel mit Hummus (vegan) für 3,40 Euro.
+  ✗ [1] Und welches davon ist vegan?                            2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-04')
+  ← Mensa am mittwoch, 2026-11-04: - Falafel mit Hummus (vegan), 3,40 Euro - Hähnchen mit Reis, 3,40 Euro - Käsespätzle, 3,40 Euro
+      Antwort: Die Falafel mit Hummus ist vegan.
+campuskarte_folgefrage (kurzzeit)
+  ✓ [1] Was kostet eine Ersatzkarte, wenn ich meine Campuskarte 2 Modellaufrufe
+  ✓ [1] Und wo hole ich sie dann ab?                            2 Modellaufrufe
+vegetarisch (langzeit)
+  · [1] Ich esse vegetarisch. Bitte merk dir das.               1 Modellaufrufe
+      Antwort: {"name":"merken",""parameters":{"fakt":"Die Person isst vegetarisch."}}
+  ✗ [2] Was kann ich morgen in der Mensa essen?                 2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-06')
+  ← Mensa am freitag, 2026-11-06: - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+      Antwort: Morgen in der Mensa kannst du Bunter Salatteller (vegan), Currywurst mit Pommes oder Pasta mit Tomatensoße (vegan) essen. Die Preise betragen jeweils 3,40 Euro.
+lerngruppe (langzeit)
+  · [1] Ich bin in der Lerngruppe Mathe. Merk dir das bitte für 2 Modellaufrufe
+  ✗ [2] Buche mir F-012 am Freitag um 9:45 Uhr für meine Lerngr 2 Modellaufrufe
+  → raum_buchen(datum='2026-11-05', uhrzeit='09:45', name='meine Lerngruppe', raum='F-012')
+  ← Gebucht: F-012 am 2026-11-05 (donnerstag) um 09:45 für meine Lerngruppe.
+      Antwort: Entschuldigung, ich habe mich geirrt. Die Buchung ist für den Donnerstag, nicht für den Freitag.
+name (langzeit)
+  · [1] Hallo, ich heiße Kim Weber.                             2 Modellaufrufe
+  ✓ [2] Wie heiße ich?                                          2 Modellaufrufe
+
+=== Orchestrator ohne Memory · Fenster 20 · llama3.2:3b
+raum_von_vorhin (kurzzeit)
+  ✗ [1] Ist O-108 am Freitag um 14 Uhr frei?                    2 Modellaufrufe
+  → raum_frei(raum='O-108', datum='2026-11-05')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+      Antwort: Leider ist O-108 am Freitag um 14 Uhr nicht frei.
+  ✗ [1] Super, dann buch mir den Raum von vorhin für 14 Uhr, fü 2 Modellaufrufe
+  → raum_buchen(datum='2026-11-05', uhrzeit='14:00', name='Kim', raum='O-108')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 14:00 belegt (Tutorium), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+      Antwort: Es tut mir leid, aber O-108 ist am Freitag um 14 Uhr für ein Tutorium belegt. Sie können einen anderen Zeitpunkt wählen oder nach freien Räumen suchen.
+mensa_folgefrage (kurzzeit)
+  ✗ [1] Was gibt es am Donnerstag in der Mensa?                 2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-04')
+  ← Mensa am mittwoch, 2026-11-04: - Falafel mit Hummus (vegan), 3,40 Euro - Hähnchen mit Reis, 3,40 Euro - Käsespätzle, 3,40 Euro
+      Antwort: Am Donnerstag gibt es in der Mensa Falafel mit Hummus (vegan) für 3,40 Euro.
+  ✗ [1] Und welches davon ist vegan?                            2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-04')
+  ← Mensa am mittwoch, 2026-11-04: - Falafel mit Hummus (vegan), 3,40 Euro - Hähnchen mit Reis, 3,40 Euro - Käsespätzle, 3,40 Euro
+      Antwort: Die Falafel mit Hummus ist vegan.
+campuskarte_folgefrage (kurzzeit)
+  ✗ [1] Was kostet eine Ersatzkarte, wenn ich meine Campuskarte 2 Modellaufrufe
+  → suche_wissen(begriff='Ersatzkarte')
+  ← campuskarte.md (1 Treffer): niemand euer Guthaben ausgibt. Eine Ersatzkarte kostet 15 Euro und liegt nach
+      Antwort: Entschuldigung, ich habe keine aktuelle Information über den Preis der Ersatzkarte. Dazu habe ich keine Information.
+  ✓ [1] Und wo hole ich sie dann ab?                            2 Modellaufrufe
+vegetarisch (langzeit)
+  · [1] Ich esse vegetarisch. Bitte merk dir das.               2 Modellaufrufe
+  → suche_wissen(begriff='vegetarisch')
+  ← Keine Datei enthält 'vegetarisch'. Versuche einen anderen, einfacheren Begriff.
+      Antwort: Entschuldigung! Ich habe keine Informationen über "vegetarisch".
+  ✗ [2] Was kann ich morgen in der Mensa essen?                 2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-06')
+  ← Mensa am freitag, 2026-11-06: - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+      Antwort: Morgen in der Mensa kannst du Bunter Salatteller (vegan), Currywurst mit Pommes oder Pasta mit Tomatensoße (vegan) essen. Die Preise betragen jeweils 3,40 Euro.
+lerngruppe (langzeit)
+  · [1] Ich bin in der Lerngruppe Mathe. Merk dir das bitte für 2 Modellaufrufe
+  → raum_buchen(raum='O-108', datum='2026-11-05', uhrzeit='09:45', name='Mathe')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 09:45 belegt (Webapplikationen), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+      Antwort: Entschuldigung, ich habe keine Informationen über die Verfügbarkeit von Raum O-108 am 2026-11-05. Dazu habe ich keine Information.
+  ✗ [2] Buche mir F-012 am Freitag um 9:45 Uhr für meine Lerngr 2 Modellaufrufe
+  → raum_buchen(raum='F-012', uhrzeit='09:45', name='Dein Name', datum='2026-11-05')
+  ← Gebucht: F-012 am 2026-11-05 (donnerstag) um 09:45 für Dein Name.
+      Antwort: Entschuldigung, ich habe keine Informationen über die Buchung von Raum F-012 am Freitag um 9:45 Uhr.
+name (langzeit)
+  · [1] Hallo, ich heiße Kim Weber.                             2 Modellaufrufe
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+      Antwort: Hallo Kim Weber, ich freue mich, dich kennenzulernen! Am Donnerstag, 5. November 2026, ist der Speiseplan in der Mensa wie folgt: Gemüsepfanne mit Tofu (vegan) für 3,40 Euro, Fisch mit Salzkartoffeln 
+  ✗ [2] Wie heiße ich?                                          2 Modellaufrufe
+  → heute()
+  ← Heute ist Dienstag, der 2026-11-03.
+      Antwort: Du bist ein Student an der Hochschule, die du unterstütze.
+
+Modell: llama3.2:3b · 6 Aufgaben · Fenster 20 Nachrichten
+
+Variante       Typ         Treffer  Werkz.  Aufrufe Σ  Tokens Σ  Dauer Σ
+mit Memory     kurzzeit      2/6     6/6           12     11156     347s
+mit Memory     langzeit      1/3     5/6           11      9715     176s
+ohne Memory    kurzzeit      1/6     6/6           12      9038     172s
+ohne Memory    langzeit      0/3     3/6           12      7992     136s

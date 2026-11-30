@@ -1,0 +1,27 @@
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-af6683b77624 Creating 
+ Container uebung_3-app-run-af6683b77624 Created 
+  → raum_frei(raum='O-108', datum='2026-11-05')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+
+Leider ist O-108 am Freitag um 14 Uhr belegt.
+
+  Sitzung kimf2 · fertig · 5 Nachrichten · 2 Modellaufrufe · 1721 Eingabe-Tokens gesamt · llama3.2:3b
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-125c4e4c786c Creating 
+ Container uebung_3-app-run-125c4e4c786c Created 
+
+  ⏸ Wartet auf Bestätigung: raum_buchen({"name":"Die Person","raum":"O-108","datum":"2026-11-05","uhrzeit":"09:45"})
+    Weiter mit:  orchestrator.py --sitzung kimf2 --bestaetigen   (oder --ablehnen)
+
+  Sitzung kimf2 · wartet_auf_bestaetigung · 7 Nachrichten · 3 Modellaufrufe · 3057 Eingabe-Tokens gesamt · llama3.2:3b

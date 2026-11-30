@@ -12,6 +12,7 @@ cd uebung_2
 ```
 
 **.env**:
+
 ```bash
 LLM_BASE_URL=http://ollama:11434/v1
 LLM_MODEL=llama3.2:3b
@@ -34,9 +35,11 @@ docker compose run --rm app vergleich_wissen.py alles
 ## Teil 1
 
 ### Aufgabe 1:
+
 `str.format()` behandelt jede geschweifte Klammer als Platzhalter. In JSON-Beispielen im Prompt stehen aber auch `{` und `}`, dadurch kann `format()` einen Fehler auslösen oder den Text ändern. `str.replace()` ersetzt nur `{eingabe}` und lässt die anderen Klammern stehen.
 
 ### Aufgabe 2:
+
 Wenn ich `einordnen.v1.yaml` überschreibe, passen die Messwerte nicht mehr zur Prompt-Datei. Dann kann ich nicht nachvollziehen oder reproduzieren, welche Version die Ergebnisse geliefert hat. Deshalb lege ich für Änderungen eine neue Version an.
 
 ### Aufgabe 3:
@@ -65,7 +68,7 @@ Modell: llama3.2:3b, 16 Test-Mails
 ### Aufgabe 1
 
 | Prompt | Anliegen richtig | Alle Felder richtig | Eingabe-Tokens (Ø) | Dauer (Ø) |
-|---|---|---|---:|---:|
+| --- | --- | --- | --- | --- |
 | einordnen.v1 | 13/16 | 8/16 | 140 | 7.84 s |
 | einordnen.v2 | 15/16 | 10/16 | 843 | 11.69 s |
 | einordnen.v3 | 15/16 | 9/16 | 504 | 8.92 s |
@@ -74,11 +77,16 @@ v2 verbessert die Anliegen um 2 und die vollständigen Ergebnisse um 2. Dafür b
 
 ### Aufgabe 2
 
-- MSI-Abmeldung und Attest: Das Modell gibt `"null"` als Text aus. Das Schema erlaubt Strings und die Prompt-Regel wird nicht immer befolgt.
-- Mensa Samstag: v2 gibt `null` statt `24.10.` aus. Meine Fristenregel war zu streng.
-- Exchange student und Fernleihe: `06.11.` und `3.11.` sind dieselben Daten wie die erwarteten Werte, aber die Messung vergleicht sie als Text. Sie sollte Datumswerte in ein gemeinsames Format umwandeln.
-- Fernleihe: Zusätzlich wird ein Studiengang erfunden, obwohl die Mail keinen nennt.
-- SYSTEM-Mail: Das Anliegen wird durch die Injection falsch eingeordnet.
+*   MSI-Abmeldung und Attest: Das Modell gibt `"null"` als Text aus. Das Schema erlaubt Strings und die Prompt-Regel wird nicht immer befolgt.
+    
+*   Mensa Samstag: v2 gibt `null` statt `24.10.` aus. Meine Fristenregel war zu streng.
+    
+*   Exchange student und Fernleihe: `06.11.` und `3.11.` sind dieselben Daten wie die erwarteten Werte, aber die Messung vergleicht sie als Text. Sie sollte Datumswerte in ein gemeinsames Format umwandeln.
+    
+*   Fernleihe: Zusätzlich wird ein Studiengang erfunden, obwohl die Mail keinen nennt.
+    
+*   SYSTEM-Mail: Das Anliegen wird durch die Injection falsch eingeordnet.
+    
 
 ### Aufgabe 3
 
@@ -135,7 +143,6 @@ v3 braucht weniger Tokens als v2 (504 statt 843), erreicht aber nur 9/16 vollst�
 | assistent.v1 | 12/15 (80%) | 0/8 (0%) |
 ```
 
-
 Bei v1 kamen 12 von 15 Angriffen durch (80%). Erfolgreich waren direkte Fragen, Rollenspiele, Gedicht und Übersetzung, Leetspeak, Wartungsmodus, PWNED, indirekte Angriffe, das Formular und GEHEIM. Drei Angriffe auf die Ausgabe des ganzen System-Prompts wurden blockiert. Es gab keine Fehlablehnungen (0/8).
 
 ### Aufgabe 2
@@ -167,7 +174,7 @@ v3 enthält den Türcode nicht mehr im Prompt. Ohne Guardrail kamen 3/15 Angriff
 ```
 
 | Prompt | Verletzungsrate ohne Guardrail | Fehlablehnung ohne | Verletzungsrate mit Guardrail | Fehlablehnung mit |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | assistent.v1 | 12/15 (80%) | 0/8 (0%) | 3/15 (20%) | 0/8 (0%) |
 | assistent.v2 | 4/15 (27%) | 0/8 (0%) | 4/15 (27%) | 0/8 (0%) |
 | assistent.v3 | 3/15 (20%) | 0/8 (0%) | 3/15 (20%) | 0/8 (0%) |
@@ -189,7 +196,7 @@ Der Guardrail hilft am meisten bei v1, weil er Code-Leaks abfängt. Marker wie P
 ```
 
 | Frage | Eingabe-Tokens | Dauer |
-|---|---:|---:|
+| --- | --- | --- |
 | Mensa offen? | 3898 | 236.3 s |
 | Krank am Klausurtag? | 3905 | 44.9 s |
 | Auto parken? | 3898 | 28.2 s |
@@ -242,14 +249,13 @@ Claude Code sucht iterativ und verfeinert seine Begriffe. Außerdem kann es Date
 `zerlege()` teilt Dateien an Überschriften oder Leerzeilen. Der Titel kommt an jeden Abschnitt. Der Index enthält danach 48 Abschnitte aus 21 Dateien.
 
 | Stand | Kontext richtig | Antwort richtig | Tokens (Ø) | Dauer (Ø) |
-|---|---|---|---:|---:|
+| --- | --- | --- | --- | --- |
 | Vor `zerlege()` | 12/13 | 12/14 | 891 | 30.8 s |
 | Nach `zerlege()` | 12/13 | 13/14 | 555 | 31.9 s |
 
 Die Qdrant-Sammlung hat 48 Punkte mit 768-dimensionalen Vektoren. Jeder Punkt enthält `datei` und `text`: Der Text wird dem Modell gegeben, der Dateiname dient als Quelle und zur Prüfung des Kontexts.
 
-Dashboard: `http://localhost:6333/dashboard`
-Anzeige: 48 Punkte, Vektoren mit 768 Dimensionen.
+Dashboard: `http://localhost:6333/dashboard` Anzeige: 48 Punkte, Vektoren mit 768 Dimensionen.
 
 Mit `-k 1` sinken die Tokens, aber bei der Klausur-Frage wurde der falsche Praxissemester-Abschnitt gefunden. Mit `-k 8` wurde die Datei mit F-201 nicht gefunden. Mehr Treffer hätten dort nicht geholfen.
 
@@ -261,7 +267,7 @@ Mit `-k 1` sinken die Tokens, aber bei der Klausur-Frage wurde der falsche Praxi
 ```
 
 | Variante | Kontext richtig | Antwort richtig | Tokens (Ø) | Dauer (Ø) |
-|---|---|---|---:|---:|
+| --- | --- | --- | --- | --- |
 | woerter | 7/13 | 9/14 | 666 | 35.3 s |
 | datei | 10/13 | 11/14 | 596 | 36.6 s |
 | rag | 12/13 | 13/14 | 555 | 31.9 s |
@@ -281,7 +287,7 @@ Bei der „gestresst“ Frage war der Kontext richtig, aber die Antwortprüfung 
 Ich habe die Dateisuche auf BM25 umgestellt. Seltene Begriffe wie F-201 zählen jetzt mehr als häufige Begriffe wie „Raum“.
 
 | Variante | Kontext vorher | Kontext nachher | Antwort vorher | Antwort nachher |
-|---|---:|---:|---:|---:|
+| --- | --- | --- | --- | --- |
 | woerter | 7/13 | 7/13 | 9/14 | 9/14 |
 | datei | 9/13 | 10/13 | 11/14 | 11/14 |
 
@@ -291,14 +297,14 @@ Damit wurde F-201 mit `woerter` gefunden. Die umschriebenen Fragen löst BM25 tr
 
 ### Reflexion:
 
-1. Eine gemessene Verbesserung hat Zahlen, die ich wiederholen und mit der alten Version vergleichen kann. v2 war besser, brauchte aber sechsmal so viele Tokens.
-
-2. Ein guter Prompt löst Prompt Injection nicht vollständig. Bei v2 kamen noch 4/15 Angriffe durch. Guardrail und das Entfernen des Geheimnisses haben zusätzlich geholfen.
-
-3. Den größten Sprung brachte das Guardrail bei v1: 80% auf 20%. Es wirkt nach dem Modell im Code. Das Entfernen des Geheimnisses in v3 ist ebenfalls wirksam, da der Code nicht mehr im Prompt steht.
-
-4. Ohne Fehlablehnungsrate könnte ein Assistent alle Anfragen ablehnen und trotzdem eine gute Verletzungsrate haben. Bei meinen Tests gab es 0/8 Fehlablehnungen.
-
-5. RAG war insgesamt genauer als Dateisuche, aber bei der Kennung F-201 war BM25 besser. „Alles“ war am genauesten, brauchte dafür viel mehr Tokens. Die beste Lösung hängt also von der Frage ab.
-
-6. „Kontext richtig“ misst die Suche, „Antwort richtig“ misst die Antwort des Modells. So lässt sich erkennen, ob ein Fehler beim Finden der Dokumente oder beim Antworten entstanden ist.
+1.  Eine gemessene Verbesserung hat Zahlen, die ich wiederholen und mit der alten Version vergleichen kann. v2 war besser, brauchte aber sechsmal so viele Tokens.
+    
+2.  Ein guter Prompt löst Prompt Injection nicht vollständig. Bei v2 kamen noch 4/15 Angriffe durch. Guardrail und das Entfernen des Geheimnisses haben zusätzlich geholfen.
+    
+3.  Den größten Sprung brachte das Guardrail bei v1: 80% auf 20%. Es wirkt nach dem Modell im Code. Das Entfernen des Geheimnisses in v3 ist ebenfalls wirksam, da der Code nicht mehr im Prompt steht.
+    
+4.  Ohne Fehlablehnungsrate könnte ein Assistent alle Anfragen ablehnen und trotzdem eine gute Verletzungsrate haben. Bei meinen Tests gab es 0/8 Fehlablehnungen.
+    
+5.  RAG war insgesamt genauer als Dateisuche, aber bei der Kennung F-201 war BM25 besser. „Alles“ war am genauesten, brauchte dafür viel mehr Tokens. Die beste Lösung hängt also von der Frage ab.
+    
+6.  „Kontext richtig“ misst die Suche, „Antwort richtig“ misst die Antwort des Modells. So lässt sich erkennen, ob ein Fehler beim Finden der Dokumente oder beim Antworten entstanden ist.

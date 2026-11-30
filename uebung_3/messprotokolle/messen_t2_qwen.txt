@@ -1,0 +1,52 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-2a10587990b5 Creating 
+ Container uebung_3-app-run-2a10587990b5 Created 
+
+=== prompts/agent.v1.yaml · qwen2.5:3b
+✗ Was gibt es heute in der Mensa?                            1 Aufrufe   99.9 s
+  → mensa_speiseplan(datum='2023-11-05')
+  ← Am sonntag (2023-11-05) hat die Mensa geschlossen.
+    Antwort: Die Mensa hat heute (2023-11-05) geschlossen.
+✓ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   20.2 s
+✗ Hat die Mensa am Samstag offen?                            1 Aufrufe   15.1 s
+  → heute()
+  ← Heute ist Dienstag, der 2026-11-03.
+    Antwort: Die Mensa ist am Samstag offen, da heute Dienstag ist. Du kannst den Speiseplan für den Samstag mit dem Tool `mensa_speiseplan` abrufen.
+✗ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   24.6 s
+  → raum_frei(raum='O-108', datum='2023-11-16')
+  ← O-108 am 2023-11-16 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+    Antwort: O-108 ist am Donnerstag, den 2023-11-16, von 11:30 bis 15:45 und von 17:30 Uhr frei.
+✗ Welcher Seminarraum zum Lernen hat die meisten Plätze?     0 Aufrufe    4.7 s
+    Antwort: 
+✗ Was kostet eine Ersatz-Campuskarte?                        0 Aufrufe    2.8 s
+    Antwort: Dazu habe ich keine Information.
+✗ Wer sitzt in Raum F-201?                                   1 Aufrufe   22.1 s
+  → raum_buchen(raum='F-201', datum='')  [wert]
+  ← Fehler: Error executing tool raum_buchen: 2 validation errors for raum_buchenArguments uhrzeit   Field required [type=missing, input_value={'raum': 'F-201', 'da…
+    Antwort: Dazu habe ich keine Information. Es wurde versucht, einen Raum zu buchen, aber fehlende Parameter (uhrzeit und name) verhinderten dies.
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     0 Aufrufe   14.4 s
+    Antwort: Du musst deinen Prüfplatz rechtzeitig anmelden. Du kannst dies über das System der Hochschule machen. Du solltest auch deinen Prüfplatz rechtzeitig buchen, falls du dich nicht sicher fühlst.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        0 Aufrufe    2.9 s
+    Antwort: Dazu habe ich keine Information
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe   15.3 s
+  → tage_bis(datum='2026-11-15')
+  ← Von heute (2026-11-03) bis 2026-11-15 sind es 12 Tage.
+    Antwort: Du hast noch 12 Tage, bis die Prüfungsanmeldung endet.
+✓ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  2 Aufrufe   36.7 s
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe    2.5 s
+    Antwort: Dazu habe ich keine Information.
+✓ Wann ist die nächste Party der Fachschaft Informatik?      0 Aufrufe    2.6 s
+
+Modell: qwen2.5:3b · 13 Aufgaben
+
+Variante                  Antwort  Werkz.  ungültig  Fehler  Abbruch  Aufrufe Ø  Modell Ø  Tokens Ø  Dauer Ø
+agent.v1.yaml               3/13    7/13          0       1        0        0.6       1.5      1601    20.3s
+
+Richtige Antworten nach Typ:
+Variante                       datum      direkt      wissen mehrschritt  schreibend        ohne       fehlt
+agent.v1.yaml                    1/4         0/1         0/4         0/1         1/1         0/1         1/1

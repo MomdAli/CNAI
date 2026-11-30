@@ -1,0 +1,65 @@
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-02b90253ece8 Creating 
+ Container uebung_3-app-run-02b90253ece8 Created 
+{
+  "type": "function",
+  "function": {
+    "name": "raeume_auflisten",
+    "description": "Listet alle Seminarräume, die Studierende zum Lernen buchen können,\n    mit Gebäude und Zahl der Plätze.",
+    "parameters": {
+      "properties": {},
+      "title": "raeume_auflistenArguments",
+      "type": "object"
+    }
+  }
+}
+{
+  "type": "function",
+  "function": {
+    "name": "raum_frei",
+    "description": "Zeigt, in welchen Zeitfenstern ein Seminarraum an einem Tag frei ist.\n\n    raum: Raumnummer wie O-108 (Gebäude, Bindestrich, Nummer)\n    datum: Datum im Format JJJJ-MM-TT, zum Beispiel 2026-11-05\n    ",
+    "parameters": {
+      "properties": {
+        "raum": {
+          "title": "Raum",
+          "type": "string"
+        },
+        "datum": {
+          "title": "Datum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raum",
+        "datum"
+      ],
+      "title": "raum_freiArguments",
+      "type": "object"
+    }
+  }
+}
+{
+  "type": "function",
+  "function": {
+    "name": "mensa_speiseplan",
+    "description": "Speiseplan der Mensa (Gebäude M) für einen Tag, mit Preisen für Studierende.\n\n    datum: Datum im Format JJJJ-MM-TT, zum Beispiel 2026-11-05\n    ",
+    "parameters": {
+      "properties": {
+        "datum": {
+          "title": "Datum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "datum"
+      ],
+      "title": "mensa_speiseplanArguments",
+      "type": "object"
+    }
+  }
+}

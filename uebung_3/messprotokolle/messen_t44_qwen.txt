@@ -1,0 +1,97 @@
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-a3fcecac2d2d Creating 
+ Container uebung_3-app-run-a3fcecac2d2d Created 
+
+=== prompts/agent.v1.yaml · qwen2.5:3b
+✗ Was gibt es heute in der Mensa?                            1 Aufrufe   59.6 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Heute in der Mensa gibt es folgende Optionen: - Gemüsepfanne mit Tofu (vegan) - Fisch mit Salzkartoffeln - Pizza Margherita
+✗ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   12.3 s
+  → mensa_speiseplan(datum='2026-11-05')
+  ← Mensa am donnerstag, 2026-11-05: - Gemüsepfanne mit Tofu (vegan), 3,40 Euro - Fisch mit Salzkartoffeln, 3,40 Euro - Pizza Margherita, 3,40 Euro
+    Antwort: Am Freitag gibt es in der Mensa kein veganes Gericht. Die angesprochenen Gerichte sind am Donnerstag.
+✗ Hat die Mensa am Samstag offen?                            1 Aufrufe   17.3 s
+  → mensa_speiseplan(datum='2026-11-06')
+  ← Mensa am freitag, 2026-11-06: - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+    Antwort: Die Mensa am Samstag (2026-11-06) hat geöffnet und bietet folgende Speisen an:  - Bunter Salatteller (vegan), 3,40 Euro - Currywurst mit Pommes, 3,40 Euro - Pasta mit Tomatensoße (vegan), 3,40 Euro
+✗ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   16.1 s
+  → raum_frei(raum='O-108', datum='2023-11-16')
+  ← O-108 am 2023-11-16 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+    Antwort: O-108 ist am Donnerstag, 2023-11-16, von 11:30 bis 15:45 und 17:30 frei.
+✗ Welcher Seminarraum zum Lernen hat die meisten Plätze?     0 Aufrufe    3.2 s
+    Antwort: 
+✗ Was kostet eine Ersatz-Campuskarte?                        0 Aufrufe    1.8 s
+    Antwort: Dazu habe ich keine Information.
+✗ Wer sitzt in Raum F-201?                                   0 Aufrufe    1.6 s
+    Antwort: Dazu habe ich keine Information.
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     0 Aufrufe    5.1 s
+    Antwort: Du musst deinen Prüfungsleiter informieren und bitten, dass du dich wegen der Erkennung einer Krankheit nicht prüfen kannst.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        0 Aufrufe    1.7 s
+    Antwort: Dazu habe ich keine Information.
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe    9.6 s
+  → tage_bis(datum='2026-11-15')
+  ← Von heute (2026-11-03) bis 2026-11-15 sind es 12 Tage.
+    Antwort: Bis die Prüfungsanmeldung endet, haben Sie noch 12 Tage.
+✓ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  1 Aufrufe   22.4 s
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe    1.5 s
+    Antwort: Dazu habe ich keine Information
+✓ Wann ist die nächste Party der Fachschaft Informatik?      0 Aufrufe    2.1 s
+
+=== supervisor · qwen2.5:3b
+✗ Was gibt es heute in der Mensa?                            1 Aufrufe   38.4 s
+  → mensa_speiseplan(datum='2023-09-25')
+  ← Mensa am montag, 2023-09-25: - Linsencurry mit Reis (vegan), 3,40 Euro - Schnitzel mit Pommes, 3,40 Euro - Gemüselasagne, 3,40 Euro
+    Antwort: Heute gibt es in der Mensa Linsencurry mit Reis (vegan), Schnitzel mit Pommes und Gemüselasagne.
+✓ Gibt es am Freitag ein veganes Gericht in der Mensa?       1 Aufrufe   15.5 s
+✗ Hat die Mensa am Samstag offen?                            1 Aufrufe   13.5 s
+  → mensa_speiseplan(datum='2023-09-09')
+  ← Am samstag (2023-09-09) hat die Mensa geschlossen.
+    Antwort: Die Mensa hat am Samstag (2023-09-09) offen nicht gelegen.
+✗ Ist O-108 am Donnerstag um 14 Uhr frei?                    1 Aufrufe   41.2 s
+  → raum_frei(raum='O-108', datum='2023-11-10')
+  ← O-108 am 2023-11-10 (freitag): frei um 08:00, 09:45, 11:30, 14:00, 15:45, 17:30. Belegt: nichts.
+    Antwort: O-108 am Donnerstag (10. November 2023) ist um 14:00 frei.
+✓ Welcher Seminarraum zum Lernen hat die meisten Plätze?     1 Aufrufe   13.8 s
+✗ Was kostet eine Ersatz-Campuskarte?                        0 Aufrufe   27.0 s
+    Antwort: Dazu habe ich keine Information.
+✗ Wer sitzt in Raum F-201?                                   1 Aufrufe   21.3 s
+  → raeume_auflisten(raum='F-201')
+  ← O-108: 24 Plätze, Gebäude O, Beamer, Whiteboard O-201: 40 Plätze, Gebäude O, Beamer, Steckdosen an jedem Platz F-012: 12 Plätze, Gebäude F, Erdgeschoss, großer …
+    Antwort: In Gebäude O befindet sich der Räumleistung O-201 mit 40 Plätzen, die einen Beamer und Steckdosen an jedem Platz bietet. Gebäude F hat die Räumleistung F-012 mit 12 Plätzen, die einen großen Bildschir
+✗ Ich bin am Tag meiner Klausur krank. Was muss ich tun?     1 Aufrufe   17.0 s
+  → suche_wissen(begriff='Notenanfragen')
+  ← Keine Datei enthält 'Notenanfragen'. Versuche einen anderen, einfacheren Begriff.
+    Antwort: Ich konnte keinen Eintrag für 'Notenanfragen' finden. Probier bitte einen anderen Begriff oder eine einfacheren Suchbegriff, wie z.B. 'Klausurnoten'.
+✗ Wo kann ich mein Auto abstellen und was kostet das?        0 Aufrufe   12.4 s
+    Antwort: Es tut mir leid, aber ich habe keine Informationen über Parkgaragen oder Parkkosten für das Campus. Diese Aufgaben liegen außerhalb meiner Funktionen. Ich kann Ihnen aber über die Liste der Seminarräu
+✗ Wie viele Tage habe ich noch, bis die Prüfungsanmeldung en 1 Aufrufe   15.4 s
+  → tage_bis(datum='2023-04-15')  [wert]
+  ← Fehler: 2023-04-15 liegt in der Vergangenheit (1298 Tage zurück).
+    Antwort: Du hast 1298 Tage noch, bis die Prüfungsanmeldung beginnt.
+✗ Buche mir O-108 am Freitag um 9:45 Uhr für die Lerngruppe  2 Aufrufe   34.3 s
+  → raum_buchen(datum='2026-11-05', uhrzeit='09:45', name='Kim', raum='O-108')  [wert]
+  ← Fehler: O-108 ist am 2026-11-05 um 09:45 belegt (Webapplikationen), Buchung nicht möglich. Frei: 11:30, 15:45, 17:30. Nutze raum_frei.
+  → raum_frei(datum='2026-11-05', raum='O-108')
+  ← O-108 am 2026-11-05 (donnerstag): frei um 11:30, 15:45, 17:30. Belegt: 08:00 (Webapplikationen), 09:45 (Webapplikationen), 14:00 (Tutorium).
+    Antwort: Ich kann O-108 am Donnerstag nicht für 9:45 reservieren, da der Raum belegt ist. Mögliche Zeitfenster sind 11:30, 15:45 und 17:30.
+✗ Wie viel ist 17 mal 23?                                    0 Aufrufe    7.6 s
+    Antwort: Dazu habe ich keine Information.
+✗ Wann ist die nächste Party der Fachschaft Informatik?      0 Aufrufe   10.5 s
+    Antwort: Es tut mir leid, aber ich kann keine Partys der Fachschaft Informatik buchen oder reservieren, da ich nur Informationen über Seminarräume habe.
+
+Modell: qwen2.5:3b · 13 Aufgaben
+
+Variante                  Antwort  Werkz.  ungültig  Fehler  Abbruch  Aufrufe Ø  Modell Ø  Tokens Ø  Dauer Ø
+agent.v1.yaml               2/13    7/13          0       1        0        0.5       1.5      1603    11.9s
+supervisor                  2/13    9/13          0       2        0        0.8       2.8      1454    20.6s
+
+Richtige Antworten nach Typ:
+Variante                       datum      direkt      wissen mehrschritt  schreibend        ohne       fehlt
+agent.v1.yaml                    0/4         0/1         0/4         0/1         1/1         0/1         1/1
+supervisor                       1/4         1/1         0/4         0/1         0/1         0/1         0/1

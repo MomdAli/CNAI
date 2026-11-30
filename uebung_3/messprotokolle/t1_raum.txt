@@ -1,0 +1,16 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-acbd4db08f11 Creating 
+ Container uebung_3-app-run-acbd4db08f11 Created 
+Werkzeuge: suche_wissen, lies_datei, heute, raeume_auflisten, raum_frei, mensa_speiseplan
+
+  → raum_frei(raum='O-108', datum='2026-11-04')
+  ← O-108 am 2026-11-04 (mittwoch): frei um 08:00, 09:45, 11:30, 15:45, 17:30. Belegt: 14:00 (Datenbanken).
+
+O-108 ist am Donnerstag um 14 Uhr nicht frei.
+
+  1 Werkzeugaufrufe · 2 Modellaufrufe · 998 Eingabe-Tokens · 45.1 s · llama3.2:3b

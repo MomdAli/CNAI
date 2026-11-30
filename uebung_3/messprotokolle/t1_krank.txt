@@ -1,0 +1,16 @@
+ Container uebung_3-campus-mcp-1 Running 
+ Container uebung_3-ollama-1 Running 
+ Container uebung_3-modell-laden-1 Starting 
+ Container uebung_3-modell-laden-1 Started 
+ Container uebung_3-modell-laden-1 Waiting 
+ Container uebung_3-modell-laden-1 Exited 
+ Container uebung_3-app-run-e863b8bbdc11 Creating 
+ Container uebung_3-app-run-e863b8bbdc11 Created 
+Werkzeuge: suche_wissen, lies_datei, heute, raeume_auflisten, raum_frei, mensa_speiseplan
+
+  → suche_wissen(begriff='Klausur')
+  ← pruefungsordnung.md (1 Treffer): § 9 Prüfungsformen. Prüfungen sind Klausuren, mündliche Prüfungen,
+
+Wenn du am Tag deiner Klausur krank bist, solltest du dich von deinem Arzt beraten lassen und eine ärztliche Attestation erhalten. Dann kannst du die Klausur ablegen, wenn du die Attestation vorlegst.
+
+  1 Werkzeugaufrufe · 2 Modellaufrufe · 969 Eingabe-Tokens · 67.8 s · llama3.2:3b
